@@ -15,8 +15,6 @@ import (
 	"runtime"
 	"time"
 	"unsafe"
-
-	_ "github.com/wadey/systemconfig/internal/macos/link"
 )
 
 func funcPC(f func()) uintptr {
