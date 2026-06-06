@@ -2,7 +2,7 @@
 
 `systemconfig` is a **cgo-free** Go interface to macOS/Darwin system frameworks (`CoreFoundation` and `SystemConfiguration.framework`). 
 
-It directly invokes macOS system symbols using Go's internal linker directives (`//go:cgo_import_dynamic`) and assembly trampolines, completely bypassing the compilation and runtime overhead of standard `cgo` calls (such as thread switching and stack management).
+It directly invokes macOS system symbols using Go's internal linker directives (`//go:cgo_import_dynamic`) and assembly trampolines, enabling compilation and execution even when CGO is disabled (`CGO_ENABLED=0`).
 
 ## Features
 - **Dynamic Store Client**: Establish sessions to the macOS System Configuration registry to query and manage configuration keys.
@@ -50,7 +50,9 @@ func main() {
 
 ## How It Works
 
-Go's runtime maintains a strict separation between its managed goroutines and native operating system threads. Standard `cgo` calls switch the execution context to native OS stacks and lock the thread, introducing significant performance overhead.
+The primary motivation for this library is to allow code that interacts with the macOS System Configuration registry to compile successfully in pure-Go environments where CGO is disabled (`CGO_ENABLED=0`). 
+
+Normally, any code referencing macOS framework APIs requires a C compiler and standard CGO, which prevents cross-compilation and makes it impossible to build clean static binaries. By using Go's internal dynamic import mechanism and assembly trampolines, this library allows the compiler to resolve dynamic system symbols at link-time without needing CGO enabled.
 
 This library avoids cgo entirely by:
 1. Declaring runtime imports to native symbols in `CoreFoundation` and `SystemConfiguration`:
