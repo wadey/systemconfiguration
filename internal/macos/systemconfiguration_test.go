@@ -10,27 +10,6 @@ import (
 	"testing"
 )
 
-func TestSCNetworkReachability(t *testing.T) {
-	ref := SCNetworkReachabilityCreateWithName(0, "localhost")
-	if ref == 0 {
-		t.Fatal("SCNetworkReachabilityCreateWithName returned 0")
-	}
-	defer CFRelease(ref)
-
-	var flags uint32
-	ok := SCNetworkReachabilityGetFlags(ref, &flags)
-	if !ok {
-		t.Fatal("SCNetworkReachabilityGetFlags failed")
-	}
-
-	t.Logf("Reachability flags for localhost: 0x%x", flags)
-	if (flags & kSCNetworkReachabilityFlagsReachable) != 0 {
-		t.Log("localhost is reachable")
-	} else {
-		t.Log("localhost is not reachable")
-	}
-}
-
 func TestSCDynamicStoreCreateAndSet(t *testing.T) {
 	store := SCDynamicStoreCreate(0, "TestStore", 0, 0)
 	if store == 0 {

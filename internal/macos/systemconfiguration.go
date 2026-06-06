@@ -6,22 +6,6 @@
 
 package macos
 
-import (
-	"runtime"
-	"unsafe"
-)
-
-const (
-	kSCNetworkReachabilityFlagsTransientConnection  uint32 = 1 << 0
-	kSCNetworkReachabilityFlagsReachable            uint32 = 1 << 1
-	kSCNetworkReachabilityFlagsConnectionRequired   uint32 = 1 << 2
-	kSCNetworkReachabilityFlagsConnectionOnTraffic  uint32 = 1 << 3
-	kSCNetworkReachabilityFlagsInterventionRequired uint32 = 1 << 4
-	kSCNetworkReachabilityFlagsConnectionOnDemand   uint32 = 1 << 5
-	kSCNetworkReachabilityFlagsIsLocalAddress       uint32 = 1 << 6
-	kSCNetworkReachabilityFlagsIsDirect             uint32 = 1 << 7
-	kSCNetworkReachabilityFlagsIsBSDSystemRoute     uint32 = 1 << 8
-)
 
 //go:cgo_import_dynamic sc_SCDynamicStoreCreate SCDynamicStoreCreate "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
 
@@ -101,33 +85,4 @@ func SCDynamicStoreRemoveValue(store CFRef, key string) bool {
 }
 func sc_SCDynamicStoreRemoveValue_trampoline()
 
-//go:cgo_import_dynamic sc_SCNetworkReachabilityCreateWithAddress SCNetworkReachabilityCreateWithAddress "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
 
-func SCNetworkReachabilityCreateWithAddress(allocator CFRef, address uintptr) CFRef {
-	ret := syscall(funcPC(sc_SCNetworkReachabilityCreateWithAddress_trampoline), uintptr(allocator), address, 0, 0, 0, 0)
-	return CFRef(ret)
-}
-func sc_SCNetworkReachabilityCreateWithAddress_trampoline()
-
-//go:cgo_import_dynamic sc_SCNetworkReachabilityCreateWithName SCNetworkReachabilityCreateWithName "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
-
-func SCNetworkReachabilityCreateWithName(allocator CFRef, nodename string) CFRef {
-	var nodenamePtr uintptr
-	var nodenameBytes []byte
-	if nodename != "" {
-		nodenameBytes = append([]byte(nodename), 0)
-		nodenamePtr = uintptr(unsafe.Pointer(unsafe.SliceData(nodenameBytes)))
-	}
-	ret := syscall(funcPC(sc_SCNetworkReachabilityCreateWithName_trampoline), uintptr(allocator), nodenamePtr, 0, 0, 0, 0)
-	runtime.KeepAlive(nodenameBytes)
-	return CFRef(ret)
-}
-func sc_SCNetworkReachabilityCreateWithName_trampoline()
-
-//go:cgo_import_dynamic sc_SCNetworkReachabilityGetFlags SCNetworkReachabilityGetFlags "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
-
-func SCNetworkReachabilityGetFlags(target CFRef, flags *uint32) bool {
-	ret := syscall(funcPC(sc_SCNetworkReachabilityGetFlags_trampoline), uintptr(target), uintptr(unsafe.Pointer(flags)), 0, 0, 0, 0)
-	return ret != 0
-}
-func sc_SCNetworkReachabilityGetFlags_trampoline()

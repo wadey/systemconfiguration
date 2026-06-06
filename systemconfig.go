@@ -9,69 +9,6 @@ import (
 	"github.com/wadey/systemconfig/internal/macos"
 )
 
-// ReachabilityFlags represents plain Go flags indicating network reachability.
-type ReachabilityFlags struct {
-	TransientConnection  bool
-	Reachable            bool
-	ConnectionRequired   bool
-	ConnectionOnTraffic  bool
-	InterventionRequired bool
-	ConnectionOnDemand   bool
-	IsLocalAddress       bool
-	IsDirect             bool
-}
-
-// Reachability wraps SCNetworkReachability to monitor network address reachability.
-type Reachability struct {
-	ref macos.CFRef
-}
-
-// NewReachability creates a reachability query for the given host.
-func NewReachability(host string) (*Reachability, error) {
-	ref := macos.SCNetworkReachabilityCreateWithName(0, host)
-	if ref == 0 {
-		return nil, errors.New("failed to create SCNetworkReachability reference")
-	}
-	return &Reachability{ref: ref}, nil
-}
-
-// Close closes the reachability reference.
-func (r *Reachability) Close() {
-	if r.ref != 0 {
-		macos.CFRelease(r.ref)
-		r.ref = 0
-	}
-}
-
-// GetFlags retrieves the current reachability flags for the target host.
-func (r *Reachability) GetFlags() (ReachabilityFlags, error) {
-	var rawFlags uint32
-	if !macos.SCNetworkReachabilityGetFlags(r.ref, &rawFlags) {
-		return ReachabilityFlags{}, errors.New("failed to retrieve SCNetworkReachability flags")
-	}
-
-	const (
-		kSCNetworkReachabilityFlagsTransientConnection uint32 = 1 << 0
-		kSCNetworkReachabilityFlagsReachable            uint32 = 1 << 1
-		kSCNetworkReachabilityFlagsConnectionRequired   uint32 = 1 << 2
-		kSCNetworkReachabilityFlagsConnectionOnTraffic  uint32 = 1 << 3
-		kSCNetworkReachabilityFlagsInterventionRequired uint32 = 1 << 4
-		kSCNetworkReachabilityFlagsConnectionOnDemand   uint32 = 1 << 5
-		kSCNetworkReachabilityFlagsIsLocalAddress       uint32 = 1 << 6
-		kSCNetworkReachabilityFlagsIsDirect            uint32 = 1 << 7
-	)
-
-	return ReachabilityFlags{
-		TransientConnection:  (rawFlags & kSCNetworkReachabilityFlagsTransientConnection) != 0,
-		Reachable:            (rawFlags & kSCNetworkReachabilityFlagsReachable) != 0,
-		ConnectionRequired:   (rawFlags & kSCNetworkReachabilityFlagsConnectionRequired) != 0,
-		ConnectionOnTraffic:  (rawFlags & kSCNetworkReachabilityFlagsConnectionOnTraffic) != 0,
-		InterventionRequired: (rawFlags & kSCNetworkReachabilityFlagsInterventionRequired) != 0,
-		ConnectionOnDemand:   (rawFlags & kSCNetworkReachabilityFlagsConnectionOnDemand) != 0,
-		IsLocalAddress:       (rawFlags & kSCNetworkReachabilityFlagsIsLocalAddress) != 0,
-		IsDirect:             (rawFlags & kSCNetworkReachabilityFlagsIsDirect) != 0,
-	}, nil
-}
 
 // DynamicStore wraps a dynamic store session to the macOS System Configuration registry.
 type DynamicStore struct {

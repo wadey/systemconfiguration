@@ -8,20 +8,6 @@ import (
 	"testing"
 )
 
-func TestReachability(t *testing.T) {
-	r, err := NewReachability("localhost")
-	if err != nil {
-		t.Fatalf("NewReachability failed: %v", err)
-	}
-	defer r.Close()
-
-	flags, err := r.GetFlags()
-	if err != nil {
-		t.Fatalf("GetFlags failed: %v", err)
-	}
-	t.Logf("Localhost flags: %+v", flags)
-}
-
 func TestDynamicStore(t *testing.T) {
 	store, err := NewDynamicStore("TestApp")
 	if err != nil {

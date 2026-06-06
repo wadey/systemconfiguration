@@ -27,11 +27,4 @@ TEXT ·sc_SCDynamicStoreAddValue_trampoline(SB),NOSPLIT,$0-0
 TEXT ·sc_SCDynamicStoreRemoveValue_trampoline(SB),NOSPLIT,$0-0
 	JMP sc_SCDynamicStoreRemoveValue(SB)
 
-TEXT ·sc_SCNetworkReachabilityCreateWithAddress_trampoline(SB),NOSPLIT,$0-0
-	JMP sc_SCNetworkReachabilityCreateWithAddress(SB)
 
-TEXT ·sc_SCNetworkReachabilityCreateWithName_trampoline(SB),NOSPLIT,$0-0
-	JMP sc_SCNetworkReachabilityCreateWithName(SB)
-
-TEXT ·sc_SCNetworkReachabilityGetFlags_trampoline(SB),NOSPLIT,$0-0
-	JMP sc_SCNetworkReachabilityGetFlags(SB)
