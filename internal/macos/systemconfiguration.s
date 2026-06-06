@@ -21,6 +21,9 @@ TEXT ·sc_SCDynamicStoreCopyValue_trampoline(SB),NOSPLIT,$0-0
 TEXT ·sc_SCDynamicStoreSetValue_trampoline(SB),NOSPLIT,$0-0
 	JMP sc_SCDynamicStoreSetValue(SB)
 
+TEXT ·sc_SCDynamicStoreAddValue_trampoline(SB),NOSPLIT,$0-0
+	JMP sc_SCDynamicStoreAddValue(SB)
+
 TEXT ·sc_SCNetworkReachabilityCreateWithAddress_trampoline(SB),NOSPLIT,$0-0
 	JMP sc_SCNetworkReachabilityCreateWithAddress(SB)
 

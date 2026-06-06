@@ -64,5 +64,8 @@ func TestSCDynamicStoreCreateAndSet(t *testing.T) {
 	defer CFRelease(dummyData)
 	ok := SCDynamicStoreSetValue(store, "State:/TestStore/DummyKey", dummyData)
 	t.Logf("SCDynamicStoreSetValue returned: %v", ok)
+
+	okAdd := SCDynamicStoreAddValue(store, "State:/TestStore/DummyKey2", dummyData)
+	t.Logf("SCDynamicStoreAddValue returned: %v", okAdd)
 }
 
