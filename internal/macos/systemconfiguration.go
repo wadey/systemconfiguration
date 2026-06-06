@@ -12,14 +12,14 @@ import (
 )
 
 const (
-	kSCNetworkReachabilityFlagsTransientConnection uint32 = 1 << 0
-	kSCNetworkReachabilityFlagsReachable           uint32 = 1 << 1
+	kSCNetworkReachabilityFlagsTransientConnection  uint32 = 1 << 0
+	kSCNetworkReachabilityFlagsReachable            uint32 = 1 << 1
 	kSCNetworkReachabilityFlagsConnectionRequired   uint32 = 1 << 2
 	kSCNetworkReachabilityFlagsConnectionOnTraffic  uint32 = 1 << 3
 	kSCNetworkReachabilityFlagsInterventionRequired uint32 = 1 << 4
 	kSCNetworkReachabilityFlagsConnectionOnDemand   uint32 = 1 << 5
 	kSCNetworkReachabilityFlagsIsLocalAddress       uint32 = 1 << 6
-	kSCNetworkReachabilityFlagsIsDirect            uint32 = 1 << 7
+	kSCNetworkReachabilityFlagsIsDirect             uint32 = 1 << 7
 	kSCNetworkReachabilityFlagsIsBSDSystemRoute     uint32 = 1 << 8
 )
 

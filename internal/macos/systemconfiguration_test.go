@@ -85,4 +85,3 @@ func TestSCDynamicStoreCreateAndSet(t *testing.T) {
 	okRemove := SCDynamicStoreRemoveValue(store, "State:/TestStore/DummyKey")
 	t.Logf("SCDynamicStoreRemoveValue returned: %v", okRemove)
 }
-
