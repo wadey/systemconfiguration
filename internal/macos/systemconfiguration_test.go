@@ -43,7 +43,7 @@ func TestSCNetworkReachability(t *testing.T) {
 }
 
 func TestSCDynamicStoreCreateAndSet(t *testing.T) {
-	store := SCDynamicStoreCreate(0, "TestStore")
+	store := SCDynamicStoreCreate(0, "TestStore", 0, 0)
 	if store == 0 {
 		t.Log("SCDynamicStoreCreate returned 0 (could be expected in some sandbox environments)")
 		return
@@ -67,5 +67,8 @@ func TestSCDynamicStoreCreateAndSet(t *testing.T) {
 
 	okAdd := SCDynamicStoreAddValue(store, "State:/TestStore/DummyKey2", dummyData)
 	t.Logf("SCDynamicStoreAddValue returned: %v", okAdd)
+
+	okRemove := SCDynamicStoreRemoveValue(store, "State:/TestStore/DummyKey")
+	t.Logf("SCDynamicStoreRemoveValue returned: %v", okRemove)
 }
 

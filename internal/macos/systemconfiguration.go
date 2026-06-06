@@ -33,13 +33,13 @@ func sc_SCDynamicStoreCopyProxies_trampoline()
 
 //go:cgo_import_dynamic sc_SCDynamicStoreCreate SCDynamicStoreCreate "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
 
-func SCDynamicStoreCreate(allocator CFRef, name string) CFRef {
+func SCDynamicStoreCreate(allocator CFRef, name string, callout uintptr, context uintptr) CFRef {
 	var nameCF CFString
 	if name != "" {
 		nameCF = StringToCFString(name)
 		defer CFRelease(CFRef(nameCF))
 	}
-	ret := syscall(funcPC(sc_SCDynamicStoreCreate_trampoline), uintptr(allocator), uintptr(nameCF), 0, 0, 0, 0)
+	ret := syscall(funcPC(sc_SCDynamicStoreCreate_trampoline), uintptr(allocator), uintptr(nameCF), callout, context, 0, 0)
 	return CFRef(ret)
 }
 func sc_SCDynamicStoreCreate_trampoline()
@@ -82,6 +82,19 @@ func SCDynamicStoreAddValue(store CFRef, key string, value CFRef) bool {
 	return ret != 0
 }
 func sc_SCDynamicStoreAddValue_trampoline()
+
+//go:cgo_import_dynamic sc_SCDynamicStoreRemoveValue SCDynamicStoreRemoveValue "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
+
+func SCDynamicStoreRemoveValue(store CFRef, key string) bool {
+	var keyCF CFString
+	if key != "" {
+		keyCF = StringToCFString(key)
+		defer CFRelease(CFRef(keyCF))
+	}
+	ret := syscall(funcPC(sc_SCDynamicStoreRemoveValue_trampoline), uintptr(store), uintptr(keyCF), 0, 0, 0, 0)
+	return ret != 0
+}
+func sc_SCDynamicStoreRemoveValue_trampoline()
 
 //go:cgo_import_dynamic sc_SCNetworkReachabilityCreateWithAddress SCNetworkReachabilityCreateWithAddress "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
 
