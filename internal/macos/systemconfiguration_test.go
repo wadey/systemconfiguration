@@ -41,3 +41,28 @@ func TestSCNetworkReachability(t *testing.T) {
 		t.Log("localhost is not reachable")
 	}
 }
+
+func TestSCDynamicStoreCreateAndSet(t *testing.T) {
+	store := SCDynamicStoreCreate(0, "TestStore")
+	if store == 0 {
+		t.Log("SCDynamicStoreCreate returned 0 (could be expected in some sandbox environments)")
+		return
+	}
+	defer CFRelease(store)
+
+	t.Log("Successfully created temporary SCDynamicStore")
+
+	// Let's copy a value (e.g. global IPv4 setup, should succeed if permissions allow)
+	val := SCDynamicStoreCopyValue(store, "Setup:/Network/Global/IPv4")
+	if val != 0 {
+		t.Log("Read value from Setup:/Network/Global/IPv4")
+		CFRelease(val)
+	}
+
+	// Try to set a dummy key. Might fail without root/admin permissions, but should not crash.
+	dummyData := BytesToCFData([]byte("hello"))
+	defer CFRelease(dummyData)
+	ok := SCDynamicStoreSetValue(store, "State:/TestStore/DummyKey", dummyData)
+	t.Logf("SCDynamicStoreSetValue returned: %v", ok)
+}
+

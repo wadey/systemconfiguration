@@ -57,6 +57,19 @@ func SCDynamicStoreCopyValue(store CFRef, key string) CFRef {
 }
 func sc_SCDynamicStoreCopyValue_trampoline()
 
+//go:cgo_import_dynamic sc_SCDynamicStoreSetValue SCDynamicStoreSetValue "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
+
+func SCDynamicStoreSetValue(store CFRef, key string, value CFRef) bool {
+	var keyCF CFString
+	if key != "" {
+		keyCF = StringToCFString(key)
+		defer CFRelease(CFRef(keyCF))
+	}
+	ret := syscall(funcPC(sc_SCDynamicStoreSetValue_trampoline), uintptr(store), uintptr(keyCF), uintptr(value), 0, 0, 0)
+	return ret != 0
+}
+func sc_SCDynamicStoreSetValue_trampoline()
+
 //go:cgo_import_dynamic sc_SCNetworkReachabilityCreateWithAddress SCNetworkReachabilityCreateWithAddress "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
 
 func SCNetworkReachabilityCreateWithAddress(allocator CFRef, address uintptr) CFRef {
