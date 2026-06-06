@@ -10,17 +10,6 @@ import (
 	"testing"
 )
 
-func TestSCDynamicStoreCopyProxies(t *testing.T) {
-	// kCFAllocatorDefault is 0
-	proxies := SCDynamicStoreCopyProxies(0)
-	if proxies != 0 {
-		t.Log("Successfully retrieved system proxies dictionary")
-		CFRelease(proxies)
-	} else {
-		t.Log("No system proxies dictionary returned (possibly nil if none configured)")
-	}
-}
-
 func TestSCNetworkReachability(t *testing.T) {
 	ref := SCNetworkReachabilityCreateWithName(0, "localhost")
 	if ref == 0 {

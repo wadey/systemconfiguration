@@ -9,9 +9,6 @@
 // The trampolines are ABIInternal as they are address-taken in
 // Go code.
 
-TEXT ·sc_SCDynamicStoreCopyProxies_trampoline(SB),NOSPLIT,$0-0
-	JMP sc_SCDynamicStoreCopyProxies(SB)
-
 TEXT ·sc_SCDynamicStoreCreate_trampoline(SB),NOSPLIT,$0-0
 	JMP sc_SCDynamicStoreCreate(SB)
 

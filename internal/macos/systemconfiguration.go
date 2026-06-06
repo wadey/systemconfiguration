@@ -23,14 +23,6 @@ const (
 	kSCNetworkReachabilityFlagsIsBSDSystemRoute     uint32 = 1 << 8
 )
 
-//go:cgo_import_dynamic sc_SCDynamicStoreCopyProxies SCDynamicStoreCopyProxies "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
-
-func SCDynamicStoreCopyProxies(allocator CFRef) CFRef {
-	ret := syscall(funcPC(sc_SCDynamicStoreCopyProxies_trampoline), uintptr(allocator), 0, 0, 0, 0, 0)
-	return CFRef(ret)
-}
-func sc_SCDynamicStoreCopyProxies_trampoline()
-
 //go:cgo_import_dynamic sc_SCDynamicStoreCreate SCDynamicStoreCreate "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
 
 func SCDynamicStoreCreate(allocator CFRef, name string, callout uintptr, context uintptr) CFRef {

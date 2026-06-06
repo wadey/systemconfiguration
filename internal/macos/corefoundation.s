@@ -32,9 +32,3 @@ TEXT ·sc_CFDataGetLength_trampoline(SB),NOSPLIT,$0-0
 
 TEXT ·sc_CFDataGetBytePtr_trampoline(SB),NOSPLIT,$0-0
 	JMP	sc_CFDataGetBytePtr(SB)
-
-TEXT ·sc_CFDictionaryGetValueIfPresent_trampoline(SB),NOSPLIT,$0-0
-	JMP	sc_CFDictionaryGetValueIfPresent(SB)
-
-TEXT ·sc_CFNumberGetValue_trampoline(SB),NOSPLIT,$0-0
-	JMP	sc_CFNumberGetValue(SB)

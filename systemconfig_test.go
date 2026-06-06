@@ -8,15 +8,6 @@ import (
 	"testing"
 )
 
-func TestGetProxySettings(t *testing.T) {
-	settings, err := GetProxySettings()
-	if err != nil {
-		t.Fatalf("GetProxySettings failed: %v", err)
-	}
-	t.Logf("HTTP Proxy: %q (enabled: %v, port: %d)", settings.HTTPProxy, settings.HTTPEnable, settings.HTTPPort)
-	t.Logf("HTTPS Proxy: %q (enabled: %v, port: %d)", settings.HTTPSProxy, settings.HTTPSEnable, settings.HTTPSPort)
-}
-
 func TestReachability(t *testing.T) {
 	r, err := NewReachability("localhost")
 	if err != nil {
