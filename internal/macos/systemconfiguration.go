@@ -57,6 +57,19 @@ func SCDynamicStoreCopyValue(store CFRef, key string) CFRef {
 }
 func sc_SCDynamicStoreCopyValue_trampoline()
 
+//go:cgo_import_dynamic sc_SCDynamicStoreCopyKeyList SCDynamicStoreCopyKeyList "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
+
+func SCDynamicStoreCopyKeyList(store CFRef, pattern string) CFRef {
+	var patternCF CFString
+	if pattern != "" {
+		patternCF = StringToCFString(pattern)
+		defer CFRelease(CFRef(patternCF))
+	}
+	ret := syscall(funcPC(sc_SCDynamicStoreCopyKeyList_trampoline), uintptr(store), uintptr(patternCF), 0, 0, 0, 0)
+	return CFRef(ret)
+}
+func sc_SCDynamicStoreCopyKeyList_trampoline()
+
 //go:cgo_import_dynamic sc_SCDynamicStoreSetValue SCDynamicStoreSetValue "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
 
 func SCDynamicStoreSetValue(store CFRef, key string, value CFRef) bool {

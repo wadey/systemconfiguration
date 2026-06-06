@@ -13,5 +13,9 @@ TEXT ·sc_CFDataCreate_trampoline(SB),NOSPLIT,$0-0
 	JMP	sc_CFDataCreate(SB)
 TEXT ·sc_CFStringCreateWithBytes_trampoline(SB),NOSPLIT,$0-0
 	JMP	sc_CFStringCreateWithBytes(SB)
+TEXT ·sc_CFArrayGetCount_trampoline(SB),NOSPLIT,$0-0
+	JMP	sc_CFArrayGetCount(SB)
+TEXT ·sc_CFArrayGetValueAtIndex_trampoline(SB),NOSPLIT,$0-0
+	JMP	sc_CFArrayGetValueAtIndex(SB)
 TEXT ·sc_CFRelease_trampoline(SB),NOSPLIT,$0-0
 	JMP	sc_CFRelease(SB)

@@ -59,6 +59,20 @@ func TestSCDynamicStoreCreateAndSet(t *testing.T) {
 		CFRelease(val)
 	}
 
+	// Let's copy a key list (e.g. global IPv4 setup keys)
+	keys := SCDynamicStoreCopyKeyList(store, "Setup:/Network/Global/.*")
+	if keys != 0 {
+		count := CFArrayGetCount(keys)
+		t.Logf("Successfully copied key list, count: %d", count)
+		for i := 0; i < count; i++ {
+			keyRef := CFArrayGetValueAtIndex(keys, i)
+			if keyRef == 0 {
+				t.Errorf("keyRef at index %d is nil", i)
+			}
+		}
+		CFRelease(keys)
+	}
+
 	// Try to set a dummy key. Might fail without root/admin permissions, but should not crash.
 	dummyData := BytesToCFData([]byte("hello"))
 	defer CFRelease(dummyData)
