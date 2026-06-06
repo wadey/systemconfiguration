@@ -54,6 +54,8 @@ The primary motivation for this library is to allow code that interacts with the
 
 Normally, any code referencing macOS framework APIs requires a C compiler and standard CGO, which prevents cross-compilation and makes it impossible to build clean static binaries. By using Go's internal dynamic import mechanism and assembly trampolines, this library allows the compiler to resolve dynamic system symbols at link-time without needing CGO enabled.
 
+This technique is adapted from the Go standard library (`crypto/x509/internal/macos`), where Go uses the exact same dynamic loading approach to verify certificates against the native macOS trust store in cgo-disabled configurations.
+
 This library avoids cgo entirely by:
 1. Declaring runtime imports to native symbols in `CoreFoundation` and `SystemConfiguration`:
    ```go
