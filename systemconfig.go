@@ -6,9 +6,9 @@ package systemconfig
 
 import (
 	"errors"
+
 	"github.com/wadey/systemconfig/internal/macos"
 )
-
 
 // DynamicStore wraps a dynamic store session to the macOS System Configuration registry.
 type DynamicStore struct {
@@ -42,7 +42,7 @@ func (d *DynamicStore) CopyKeyList(pattern string) ([]string, error) {
 
 	count := macos.CFArrayGetCount(keysRef)
 	keys := make([]string, count)
-	for i := 0; i < count; i++ {
+	for i := range count {
 		keyCF := macos.CFArrayGetValueAtIndex(keysRef, i)
 		keys[i] = macos.CFStringToString(keyCF)
 	}

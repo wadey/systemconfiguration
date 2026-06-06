@@ -6,7 +6,6 @@
 
 package macos
 
-
 //go:cgo_import_dynamic sc_SCDynamicStoreCreate SCDynamicStoreCreate "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
 
 func SCDynamicStoreCreate(allocator CFRef, name string, callout uintptr, context uintptr) CFRef {
@@ -84,5 +83,3 @@ func SCDynamicStoreRemoveValue(store CFRef, key string) bool {
 	return ret != 0
 }
 func sc_SCDynamicStoreRemoveValue_trampoline()
-
-

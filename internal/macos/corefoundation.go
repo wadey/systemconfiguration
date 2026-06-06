@@ -119,5 +119,6 @@ func CFStringToString(ref CFRef) string {
 	CFRelease(data)
 	return string(b)
 }
+
 //go:linkname syscall crypto/x509/internal/macos.syscall
 func syscall(fn, a1, a2, a3, a4, a5 uintptr, f1 float64) uintptr
